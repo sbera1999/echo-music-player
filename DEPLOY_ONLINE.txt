@@ -25,6 +25,8 @@ OPTION 2: FIXED WEBSITE ON RENDER (FIXED LINK, STAYS ONLINE)
 ------------------------------------------------------------
 The code is now in a public GitHub repository:
   https://github.com/sbera1999/echo-music-player
+The live site is:
+  https://echo-music-73a2.onrender.com
 
 STEP A — PUSH THE CODE TO GITHUB (one time)
 1. Open a Terminal in the Echo folder.
