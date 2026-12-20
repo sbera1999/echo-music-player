@@ -1,0 +1,14 @@
+PLAY/PAUSE STATE FIX
+====================
+Fixed the central wheel and on-screen player state synchronization.
+
+The UI now reads the real HTML audio element state (audio.paused / audio.ended)
+instead of relying only on a cached boolean.
+
+When music is playing:
+  ▶ changes to ⏸ and PLAY changes to PAUSE.
+
+When paused:
+  ⏸ changes to ▶ and PAUSE changes to PLAY.
+
+Dataset/server.mjs were not changed.

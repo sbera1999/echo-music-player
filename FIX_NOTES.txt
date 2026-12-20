@@ -1,0 +1,9 @@
+ECHO PLAY/PAUSE + POWER FIX
+
+This version preserves the existing dataset backend and catalog.
+
+Fixed only:
+1. Center wheel reflects PLAY while paused and PAUSE while playing through the existing shared player state.
+2. Power button pauses active music before switching the screen off.
+
+Dataset path remains unchanged.

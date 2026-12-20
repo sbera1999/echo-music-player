@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User account documents & playlists
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // User's private playlists subcollection
+      match /playlists/{playlistId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // User's liked songs subcollection
+      match /likedSongs/{songId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Public catalog (Read-only for all users)
+    match /catalog/{document=**} {
+      allow read: if true;
+      allow write: if false; // Only admin via backend script
+    }
+  }
+}

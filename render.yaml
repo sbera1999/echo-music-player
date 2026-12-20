@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: echo-music
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: LIBRARY_DIR
+        value: /data
+    # Optional password: add ECHO_PASSWORD in Render Dashboard -> Environment
+    # and set a value. Leave it out to let anyone open the site.
+    disk:
+      name: echo-library
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,6 @@
+node_modules
+dist
+library
+._*
+*.log
+.cloud-attachments

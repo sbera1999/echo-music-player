@@ -1,0 +1,32 @@
+ONLINE MUSIC (AUDIUS) + SAVED SONGS
+===================================
+
+Echo streams music from the free Audius online catalog.
+You do not need a local Dataset/Songs folder.
+
+Backend (server.mjs):
+- GET  /api/catalog            -> Audius trending tracks
+- GET  /api/search?q=          -> Audius track search
+- GET  /api/stream/:id         -> plays an Audius song (supports seeking)
+- POST /api/library/download   -> { "query": "song name" }; finds the song on
+                                  Audius and saves it when the artist allows
+                                  downloads (official Audius download link)
+- GET  /api/library            -> list of saved songs
+- GET  /api/library/stream/:f  -> plays a saved song from Echo/library
+                                  (supports seeking)
+- GET  /api/health, /api/status
+- Saved files: Echo/library (change with LIBRARY_DIR).
+- Optional login: set ECHO_PASSWORD to turn on browser password prompt.
+
+Frontend:
+- LIBRARY has three tabs: CATALOG, SAVED (downloads), STATUS.
+- SAVED tab: type a song name, press SAVE, wait for "Saved: ...".
+  Saved songs appear in the list and play from the server disk.
+
+Notes:
+- Audius only gives files for tracks the artist marked as downloadable.
+  If a song is blocked, Echo tries the next search result. If none work,
+  Echo shows a message. Songs from Spotify/YouTube/Gaana cannot be
+  downloaded.
+- Saved files can be large (WAV). Echo stops a single file above 200 MB.
+- For mobile and laptop in the office, see DEPLOY_ONLINE.txt.

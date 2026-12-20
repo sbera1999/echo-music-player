@@ -1,0 +1,9 @@
+node_modules
+dist
+library
+._*
+*.log
+.DS_Store
+.cloud-attachments
+
+.tools

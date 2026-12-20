@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: radial-gradient(130% 120% at 50% 15%, #c4cdd5 0%, #a7b1bb 100%);
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Custom retro scrollbar styling */
+.rn-log {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 185, 192, 0.45) transparent;
+}
+.rn-log::-webkit-scrollbar {
+  width: 6px;
+}
+.rn-log::-webkit-scrollbar-thumb {
+  background: rgba(180, 185, 192, 0.45) !important;
+  border-radius: 6px;
+}
+.rn-log::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* Changelog scrollbar */
+.rn-changelog {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 46, 51, 0.3) transparent;
+}
+.rn-changelog::-webkit-scrollbar {
+  width: 4px;
+}
+.rn-changelog::-webkit-scrollbar-thumb {
+  background: rgba(43, 46, 51, 0.3) !important;
+  border-radius: 4px;
+}
+
+/* Side button tooltip styling */
+.rn-tip {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5a5348;
+  background: #f2e9d6;
+  border: 1px solid rgba(90, 83, 72, 0.18);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.rn-tip::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 7px;
+  height: 7px;
+  background: #f2e9d6;
+  border-right: 1px solid rgba(90, 83, 72, 0.18);
+  border-top: 1px solid rgba(90, 83, 72, 0.18);
+}
+.rn-side:hover .rn-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}

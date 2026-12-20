@@ -1,0 +1,46 @@
+ECHO MUSIC PLAYER — USE IT ON ANY NETWORK / ANY DEVICE
+======================================================
+
+OPTION 1: PUBLIC LINK FROM THIS COMPUTER (NO ACCOUNT)
+-----------------------------------------------------
+Use this when you want your own songs to stay on this computer and work on
+any phone or laptop, on any network (mobile data, office Wi-Fi, other city).
+
+1. Double-click GO_PUBLIC.command in this Echo folder.
+   (First time: it starts the Echo server and downloads the tunnel tool.)
+2. Wait for a line with a link like https://words-words-words.trycloudflare.com
+3. Open that link on any device, on any network.
+4. Keep the Terminal window open and keep the computer on and online.
+   The link stops when you close the window. A new run gives a new link.
+5. Your own music files stay on this computer in Echo/library.
+   Add songs in Echo: LIBRARY (heart button) -> SAVED ->
+   "ADD MY MUSIC FROM THIS DEVICE". Any device can add songs.
+6. The website has no password in this mode. Anyone with the link can open it.
+
+LIMIT OF OPTION 1:
+- The link changes every time you start it. It is not a fixed website name.
+- Google will not list this random link as "Echo Music Player".
+
+
+OPTION 2: FIXED WEBSITE NAME + GOOGLE (NEEDS ACCOUNTS AND A DOMAIN)
+-------------------------------------------------------------------
+Echo is ready to host as one Docker web service (Dockerfile + render.yaml).
+To be a real fixed website that Google can list:
+1. Make a GitHub account and push this Echo folder to a new repository.
+2. Make a Render account (render.com) -> New + -> Blueprint -> pick the repo.
+3. Set ECHO_PASSWORD if you want only some people to open it.
+   Leave ECHO_PASSWORD empty if anyone in the world should use it.
+4. Deploy. Render gives a fixed link like https://echo-music.onrender.com.
+5. Buy a domain (for example echomusicplayer.com) and add it in Render
+   (Settings -> Custom Domains). Then the site name is your own domain.
+6. Go to Google Search Console (search.google.com/search-console),
+   add your domain, and submit https://your-domain/sitemap.xml.
+   Google then reads the site title "Echo Music Player" and can list it.
+   Ranking on Google takes days to weeks. No one can guarantee position 1.
+
+NOTES FOR RENDER:
+- Saved songs live on the Render disk at /data. A disk needs the paid
+  "Starter" plan. On the free plan saved songs can be lost on restart.
+- The free plan sleeps after some time without visits. First open is slow.
+- The saved songs on Render are stored on Render, not on this computer.
+- Without ECHO_PASSWORD, anyone with the link can open the site and add files.

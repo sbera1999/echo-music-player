@@ -1,0 +1,17 @@
+ECHO AUDIO + EQUALIZER FIX
+
+1. Bottom AUDIO ON/OFF button now controls actual music output:
+   AUDIO ON  = music audible
+   AUDIO OFF = music muted (song continues silently)
+
+2. Equalizer presets now process real playback audio using the Web Audio API:
+   - CRT Warmth
+   - Bass Boost
+   - Lo-Fi Chill
+   - Hi-Fi Clean
+
+3. Added a real manual 5-band equalizer:
+   60Hz, 250Hz, 1kHz, 4kHz, 12kHz
+   Range: -12dB to +12dB
+
+4. Dataset backend and server.mjs were preserved.
