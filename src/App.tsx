@@ -16,7 +16,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center p-4 md:p-8 overflow-hidden select-none">
+    <div className="relative h-[100dvh] w-full flex items-center justify-center p-2 overflow-hidden select-none">
       <StampWall />
       <HandheldDevice isMuted={isMuted} onToggleMute={handleToggleMute} />
       <ChangelogWidget />

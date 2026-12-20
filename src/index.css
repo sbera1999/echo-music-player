@@ -5,7 +5,8 @@
 @layer base {
   body {
     background: radial-gradient(130% 120% at 50% 15%, #c4cdd5 0%, #a7b1bb 100%);
-    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
     font-family: 'Inter', system-ui, sans-serif;
   }
 }

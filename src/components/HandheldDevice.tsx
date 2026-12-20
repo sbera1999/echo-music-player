@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Channel } from '../types';
 import { ScreenDisplay } from './ScreenDisplay';
 import { ClickWheel } from './ClickWheel';
@@ -14,6 +14,35 @@ export const HandheldDevice: React.FC<HandheldDeviceProps> = ({ isMuted, onToggl
   const [isPowerOn, setIsPowerOn] = useState<boolean>(true);
   const [activeChannel, setActiveChannel] = useState<Channel>('EXPLORE');
   const [isPlaying, setIsPlaying] = useState<boolean>(playerService.getIsPlaying());
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState<number>(1);
+  const [box, setBox] = useState<{ w: number; h: number }>({ w: 370, h: 0 });
+
+  // Fit the whole device in the browser window: scale it down when the
+  // window is shorter or narrower than the device. No page scroll.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = contentRef.current;
+      if (!el) return;
+      const w = el.offsetWidth || 370;
+      const h = el.offsetHeight || 1;
+      const availW = window.innerWidth - 16;
+      const availH = window.innerHeight - 16;
+      const next = Math.min(1, availW / w, availH / h);
+      setBox({ w, h });
+      setScale(next > 0 ? next : 0.1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (contentRef.current) ro.observe(contentRef.current);
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', measure);
+    };
+  }, []);
 
   useEffect(() => {
     const unsubscribe = playerService.subscribe(() => {
@@ -73,9 +102,14 @@ export const HandheldDevice: React.FC<HandheldDeviceProps> = ({ isMuted, onToggl
     <div
       role="main"
       aria-label="echo. music player console"
-      className="w-[370px] max-w-full flex-shrink-0 relative z-10 select-none mx-auto transform-none"
+      className="relative z-10 select-none flex shrink-0"
+      style={{ width: box.w * scale, height: box.h * scale }}
     >
-      <div className="relative">
+      <div
+        ref={contentRef}
+        className="absolute top-0 left-0 origin-top-left"
+        style={{ width: box.w || 370, transform: `scale(${scale})` }}
+      >
         {/* Physical POWER Side Button (Left) */}
         <button
           onClick={handlePowerToggle}
