@@ -38,10 +38,12 @@ STEP B — DEPLOY ON RENDER (needs a Render account)
    Render asks for a card when you use a paid plan.
 2. Click "New +" -> "Blueprint".
 3. Pick the repository: sbera1999/echo-music-player -> click "Connect".
-4. Render reads render.yaml and shows one web service "echo-music".
-   Plan "Starter" costs about 7 USD per month and keeps a 1 GB disk for
-   saved songs. On the free plan the site sleeps and saved songs can be lost.
-   Pick the plan you want, then click "Apply" or "Deploy Blueprint".
+4. Render reads render.yaml and shows one web service "echo-music" on the
+   FREE plan (no card needed). Click "Apply" or "Deploy Blueprint".
+   Free plan limits: the site sleeps after 15 minutes without visits (first
+   open is slow), and saved songs are lost when the site restarts.
+   To keep saved songs on Render, change plan to "Starter" (about 7 USD per
+   month) and add a 1 GB disk at /data with LIBRARY_DIR=/data.
 5. Wait about 3-5 minutes. Render gives a fixed link like
    https://echo-music.onrender.com
    Open it. If the first open is slow, wait 1 minute and open it again.

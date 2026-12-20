@@ -10,7 +10,7 @@ RUN npm run build
 
 ENV NODE_ENV=production
 ENV PORT=3001
-ENV LIBRARY_DIR=/data
+ENV LIBRARY_DIR=/app/library
 
 EXPOSE 3001
 
