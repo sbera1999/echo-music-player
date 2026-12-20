@@ -7,7 +7,6 @@ Use this when you want your own songs to stay on this computer and work on
 any phone or laptop, on any network (mobile data, office Wi-Fi, other city).
 
 1. Double-click GO_PUBLIC.command in this Echo folder.
-   (First time: it starts the Echo server and downloads the tunnel tool.)
 2. Wait for a line with a link like https://words-words-words.trycloudflare.com
 3. Open that link on any device, on any network.
 4. Keep the Terminal window open and keep the computer on and online.
@@ -22,25 +21,66 @@ LIMIT OF OPTION 1:
 - Google will not list this random link as "Echo Music Player".
 
 
-OPTION 2: FIXED WEBSITE NAME + GOOGLE (NEEDS ACCOUNTS AND A DOMAIN)
--------------------------------------------------------------------
-Echo is ready to host as one Docker web service (Dockerfile + render.yaml).
-To be a real fixed website that Google can list:
-1. Make a GitHub account and push this Echo folder to a new repository.
-2. Make a Render account (render.com) -> New + -> Blueprint -> pick the repo.
-3. Set ECHO_PASSWORD if you want only some people to open it.
-   Leave ECHO_PASSWORD empty if anyone in the world should use it.
-4. Deploy. Render gives a fixed link like https://echo-music.onrender.com.
-5. Buy a domain (for example echomusicplayer.com) and add it in Render
-   (Settings -> Custom Domains). Then the site name is your own domain.
-6. Go to Google Search Console (search.google.com/search-console),
-   add your domain, and submit https://your-domain/sitemap.xml.
-   Google then reads the site title "Echo Music Player" and can list it.
-   Ranking on Google takes days to weeks. No one can guarantee position 1.
+OPTION 2: FIXED WEBSITE ON RENDER (FIXED LINK, STAYS ONLINE)
+------------------------------------------------------------
+The code is now in a public GitHub repository:
+  https://github.com/sbera1999/echo-music-player
 
-NOTES FOR RENDER:
-- Saved songs live on the Render disk at /data. A disk needs the paid
-  "Starter" plan. On the free plan saved songs can be lost on restart.
-- The free plan sleeps after some time without visits. First open is slow.
-- The saved songs on Render are stored on Render, not on this computer.
+STEP A — PUSH THE CODE TO GITHUB (one time)
+1. Open a Terminal in the Echo folder.
+2. Run: gh auth login
+   Pick: GitHub.com -> HTTPS -> Login with a web browser.
+   Type the code shown, then approve in the browser.
+3. Run: git push -u origin main
+
+STEP B — DEPLOY ON RENDER (needs a Render account)
+1. Go to https://dashboard.render.com and sign up (use "Sign up with GitHub").
+   Render asks for a card when you use a paid plan.
+2. Click "New +" -> "Blueprint".
+3. Pick the repository: sbera1999/echo-music-player -> click "Connect".
+4. Render reads render.yaml and shows one web service "echo-music".
+   Plan "Starter" costs about 7 USD per month and keeps a 1 GB disk for
+   saved songs. On the free plan the site sleeps and saved songs can be lost.
+   Pick the plan you want, then click "Apply" or "Deploy Blueprint".
+5. Wait about 3-5 minutes. Render gives a fixed link like
+   https://echo-music.onrender.com
+   Open it. If the first open is slow, wait 1 minute and open it again.
+6. Test it:
+   - Search a song and play it.
+   - LIBRARY -> SAVED -> ADD MY MUSIC FROM THIS DEVICE.
+   - Open the same link on a phone on mobile data. The song is there.
+
+PASSWORD (optional):
 - Without ECHO_PASSWORD, anyone with the link can open the site and add files.
+- To add a password: Render Dashboard -> echo-music -> Environment ->
+  Add Environment Variable -> Key: ECHO_PASSWORD -> Value: your password ->
+  Save. The site asks for user name "echo" and this password.
+
+NOTE ABOUT SAVED SONGS:
+- On Render, saved songs live on Render's disk at /data, not on this computer.
+- To keep using songs on this computer only, use Option 1.
+
+
+STEP C — YOUR OWN DOMAIN AND GOOGLE LISTING
+-------------------------------------------
+1. Buy a domain (for example echomusicplayer.com). A .com costs about
+   10 USD per year. Many shops sell domains (Cloudflare, Namecheap, GoDaddy).
+2. In Render: echo-music -> Settings -> Custom Domains -> Add Custom Domain.
+   Type your domain. Render shows DNS records to add.
+3. Go to the domain shop's DNS page and add those records.
+   Wait until Render says "Verified".
+4. Go to Google Search Console: https://search.google.com/search-console
+   Sign in with a Google account.
+5. Add a property: choose "Domain" and type your domain.
+   Google shows a DNS record (TXT). Add it where you added the other records.
+6. In Search Console open "Sitemaps" and submit:
+   https://your-domain/sitemap.xml
+   The site files already include the name "Echo Music Player", a site map
+   (/sitemap.xml) and a robots file (/robots.txt) for Google.
+7. Wait. Google lists new sites in days to weeks. No one can promise
+   position 1 on Google.
+
+WITHOUT A DOMAIN:
+- You can still try Google listing for https://echo-music.onrender.com.
+  In Search Console choose "URL prefix" property and verify with an HTML tag.
+  The tag must be added to index.html, then pushed to GitHub again.
